@@ -30,6 +30,9 @@ words.sk={show:'Zobraziť',play:'Hrať ↗',download:'Stiahnuť ↗',game:'Otvor
 Object.assign(words.en,{lang:'Site language',nav:'Main navigation',home:'SunFiestaDev home',featured:'Featured projects',gameFilters:'Game filters',designFilters:'Design filters',nextImage:'Next image',prevImage:'Previous image',artwork:'Project artwork',gameplay:'Gameplay',trailerCover:'Trailer cover',image:'Image',logo:'SunFiestaDev — Game Development',motionOff:'Turn visual effects off',motionOn:'Turn visual effects on',reduce:'System reduced motion is enabled',fxOn:'FX ON',fxOff:'FX OFF',pageTitle:'SunFiestaDev — My projects',pageDescription:'Independent games, design concepts and interactive web projects.'});
 Object.assign(words.ru,{lang:'Язык сайта',nav:'Главная навигация',home:'Главная SunFiestaDev',featured:'Избранные проекты',gameFilters:'Фильтры игр',designFilters:'Фильтры дизайна',nextImage:'Следующее изображение',prevImage:'Предыдущее изображение',artwork:'Изображение проекта',gameplay:'Кадр игры',trailerCover:'Обложка трейлера',image:'Изображение',logo:'SunFiestaDev — разработка игр',motionOff:'Выключить эффекты',motionOn:'Включить эффекты',reduce:'Системное ограничение движения включено',fxOn:'FX ВКЛ',fxOff:'FX ВЫКЛ',pageTitle:'SunFiestaDev — Мои проекты',pageDescription:'Независимые игры, дизайн-концепты и интерактивные веб-проекты.'});
 Object.assign(words.sk,{nav:'Hlavná navigácia',home:'Domov SunFiestaDev',featured:'Vybrané projekty',gameFilters:'Filtrovanie hier',designFilters:'Filtrovanie dizajnu',nextImage:'Nasledujúci obrázok',prevImage:'Predchádzajúci obrázok',artwork:'Náhľad projektu',gameplay:'Ukážka hry',trailerCover:'Obálka upútavky',image:'Obrázok',logo:'SunFiestaDev — vývoj hier',motionOff:'Vypnúť vizuálne efekty',motionOn:'Zapnúť vizuálne efekty',reduce:'V systéme je zapnuté obmedzenie pohybu',fxOn:'FX ZAP',fxOff:'FX VYP',pageTitle:'SunFiestaDev — Moje projekty',pageDescription:'Nezávislé hry, dizajnové koncepty a interaktívne webové projekty.'});
+Object.assign(words.en,{development:'In development',follow:'Follow development',playClip:'Play development video',pauseClip:'Pause development video',replayClip:'Replay development video',clipError:'Video could not be played. Try again.'});
+Object.assign(words.ru,{development:'В разработке',follow:'Следить за разработкой',playClip:'Воспроизвести видео разработки',pauseClip:'Приостановить видео разработки',replayClip:'Повторить видео разработки',clipError:'Не удалось воспроизвести видео. Попробуй ещё раз.'});
+Object.assign(words.sk,{development:'Vo vývoji',follow:'Sledovať vývoj',playClip:'Prehrať video z vývoja',pauseClip:'Pozastaviť video z vývoja',replayClip:'Znova prehrať video z vývoja',clipError:'Video sa nepodarilo prehrať. Skús to znova.'});
 let t=k=>words[lang][k]||words.en[k]||k;
 const category=v=>t(v==='winter'?'winterCat':v);
 const hero=[
@@ -120,6 +123,8 @@ function renderGames(){
 }
 function findTheme(){
  const marker=Math.min(innerHeight*.40,340),panels=qa('.genre-section');
+ const upcoming=q('#bootcamp')?.getBoundingClientRect();
+ if(upcoming&&upcoming.top<=marker&&upcoming.bottom>=marker)return 'horror';
  const active=panels.find(el=>{const rect=el.getBoundingClientRect();return rect.top<=marker&&rect.bottom>=marker});
  if(active)return active.dataset.genre;
  const gamesRect=q('#games').getBoundingClientRect();
@@ -191,6 +196,7 @@ function renderVideos(){
 function detailMedia(){
  if(!currentDetail)return;const images=[currentDetail.img,...(currentDetail.screens||[])];currentPhoto=(currentPhoto+images.length)%images.length;
  q('#detail-image').src=images[currentPhoto];q('#detail-image').alt=t('image')+' '+String(currentPhoto+1)+' — '+currentDetail.title;
+ const cap=q('#detail-image-caption'),caption=currentDetail.captions?.[currentPhoto]?.[lang];cap.hidden=!caption;cap.textContent=caption||'';if(caption)q('#detail-image').alt=currentDetail.title+' — '+caption;
  q('#detail-pager').hidden=images.length<2;q('#detail-image-count').textContent=(currentPhoto+1)+' / '+images.length;
 }
 function detailCopy(){
@@ -201,10 +207,32 @@ function detailCopy(){
  if(d.play)links.append(elLink(d.play,t('play'),'button'));
  if(d.itch)links.append(elLink(d.itch,t('download'),'button'));
  if(d.video)links.append(elLink(d.video,t('watch')+' ↗','button'));
+ if(d.updateLink)links.append(elLink(d.updateLink,t('follow')+' ↗','button'));
 }
 function openDetail(item,opener,photo=0){
  currentDetail=item;currentPhoto=photo;lastFocus=opener||document.activeElement;detailMedia();detailCopy();q('#detail').showModal();document.body.style.overflow='hidden';q('#detail-close').focus();
 }
+qa('[data-bc-photo]').forEach(button=>button.addEventListener('click',()=>openDetail(data.bootcamp,button,Number(button.dataset.bcPhoto))));
+const devClip=q('#bootcamp-clip'),devToggle=q('#bootcamp-video-toggle'),devWrap=q('#bootcamp-clip-wrap');
+let clipFailed=false;
+function updateClipControl(){
+ const playing=!devClip.paused&&!devClip.ended;
+ const label=playing?t('pauseClip'):devClip.ended?t('replayClip'):t('playClip');
+ devWrap.classList.toggle('is-playing',playing);devToggle.setAttribute('aria-pressed',String(playing));devToggle.setAttribute('aria-label',label);devToggle.title=label;
+ q('#bootcamp-video-icon').textContent=playing?'Ⅱ':devClip.ended?'↻':'▶';
+ q('#bootcamp-video-status').textContent=clipFailed?t('clipError'):'';
+}
+devToggle.addEventListener('click',async()=>{
+ clipFailed=false;
+ if(devClip.paused||devClip.ended){
+  if(devClip.ended)devClip.currentTime=0;
+  devClip.muted=true;
+  try{await devClip.play()}catch{clipFailed=true;updateClipControl()}
+ }else devClip.pause();
+});
+for(const event of ['play','pause','ended'])devClip.addEventListener(event,updateClipControl);
+devClip.addEventListener('error',()=>{clipFailed=true;updateClipControl()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!devClip.paused)devClip.pause()});
 q('#detail').addEventListener('close',()=>{document.body.style.overflow='';if(lastFocus?.isConnected)lastFocus.focus();currentDetail=null});
 q('#detail').addEventListener('click',e=>{if(e.target===q('#detail'))q('#detail').close()});
 q('#detail-close').addEventListener('click',()=>q('#detail').close());
@@ -240,6 +268,8 @@ function setLanguage(){
  const ogTitle=q('meta[property="og:title"]'),ogDesc=q('meta[property="og:description"]');
  if(ogTitle)ogTitle.content=t('pageTitle');if(ogDesc)ogDesc.content=t('pageDescription');
  qa('[data-en][data-ru][data-sk]').forEach(n=>n.textContent=n.dataset[lang]);
+ qa('[data-alt-en]').forEach(n=>n.alt=n.getAttribute('data-alt-'+lang));
+ qa('[data-aria-en]').forEach(n=>n.setAttribute('aria-label',n.getAttribute('data-aria-'+lang)));
  q('#language').value=lang;q('#language').setAttribute('aria-label',t('lang'));q('#language').title=t('lang');
  q('#game-search').placeholder=t('search');q('#game-search').setAttribute('aria-label',t('search'));
  q('.masthead .wordmark').setAttribute('aria-label',t('home'));
@@ -251,7 +281,7 @@ function setLanguage(){
  q('#hero-next').setAttribute('aria-label',t('next'));q('#hero-prev').setAttribute('aria-label',t('prev'));q('#detail-close').setAttribute('aria-label',t('close'));
  q('#detail-prev').setAttribute('aria-label',t('prevImage'));q('#detail-next').setAttribute('aria-label',t('nextImage'));
  q('.source-link').href='credits.html?lang='+lang;
- showSlide(activeSlide);renderGames();renderDesign();renderVideos();detailCopy();if(currentDetail)detailMedia();updateMotion();
+ showSlide(activeSlide);renderGames();renderDesign();renderVideos();detailCopy();if(currentDetail)detailMedia();updateMotion();updateClipControl();
 }
 q('#language').addEventListener('change',e=>{
  const selected=e.target.value;if(!languages.includes(selected))return;
