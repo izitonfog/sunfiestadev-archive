@@ -770,3 +770,21 @@ body[data-motion="off"] .mirwana-mainframe:hover img,body[data-motion="off"] .mi
 
 /* The document already has a sticky-header scroll padding. */
 #mirwana,#bootcamp,.genre-section{scroll-margin-top:0}
+
+/* V8: official cover and a more legible event photograph. */
+.mirwana-mainframe img{aspect-ratio:1100/619;object-fit:contain;height:auto;background:#100e10}
+.mirwana-mainframe{max-width:100%;margin:0}
+.mirwana-frames{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mirwana-proof{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.mirwana-proof .event-proof{grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:18px}
+.mirwana-proof .event-proof img{aspect-ratio:4/3;width:100%;height:auto}
+.mirwana-proof .event-proof figcaption>span{font-size:14px;line-height:1.5}
+@media(max-width:1000px) and (min-width:761px){.mirwana-proof .event-proof{grid-template-columns:minmax(145px,195px) minmax(0,1fr);gap:14px}}
+@media(max-width:760px){
+ .mirwana-frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .mirwana-frames button{aspect-ratio:16/9}
+ .mirwana-proof{grid-template-columns:1fr}
+ .mirwana-proof .event-proof{grid-template-columns:minmax(130px,42%) minmax(0,1fr);gap:12px}
+ .mirwana-proof .event-proof figcaption>span{font-size:12px}
+}
+@media(max-width:350px){.mirwana-proof .event-proof{grid-template-columns:1fr}.mirwana-proof .event-proof img{width:min(200px,100%)}}
