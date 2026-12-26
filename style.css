@@ -788,3 +788,15 @@ body[data-motion="off"] .mirwana-mainframe:hover img,body[data-motion="off"] .mi
  .mirwana-proof .event-proof figcaption>span{font-size:12px}
 }
 @media(max-width:350px){.mirwana-proof .event-proof{grid-template-columns:1fr}.mirwana-proof .event-proof img{width:min(200px,100%)}}
+
+/* Twitch footage: compact external links, no autoplay. */
+.mirwana-clips{margin-top:25px;padding-top:22px;border-top:1px solid #3c2b27}
+.mirwana-clips-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mirwana-clips-heading h3{font-size:clamp(20px,2.8vw,28px);line-height:1.15;margin:0;color:#f0e8df;letter-spacing:-.03em}
+.mirwana-clip-warning{font-size:12px;line-height:1.5;color:#c6b1a9;margin:8px 0 13px}
+.mirwana-clip-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mirwana-clip-links a{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:52px;border:1px solid #493330;background:#1c1012;padding:12px;color:#eee1d7;text-decoration:none;transition:border-color .15s,background .15s}
+.mirwana-clip-links a:hover,.mirwana-clip-links a:focus-visible{border-color:#aa5447;background:#301617}
+.mirwana-clip-play{color:#d88f7e;font-size:14px}.mirwana-clip-name{font-weight:650;font-size:14px;overflow-wrap:anywhere}
+.mirwana-clip-duration{font:12px ui-monospace,monospace;color:#c6b1a9}
+@media(max-width:760px){.mirwana-clip-links{grid-template-columns:1fr;gap:6px}.mirwana-clips{margin-top:19px;padding-top:17px}.mirwana-clip-links a{min-height:48px;padding:10px 12px}.mirwana-clips-heading .index-label{font-size:10px}}
