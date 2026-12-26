@@ -702,3 +702,71 @@ body[data-theme=sim] .lang-picker select{background:#332217;border-color:#8d6448
  .bootcamp-copy h2{font-size:54px}.bootcamp-story{font-size:15px;margin:12px 0}
  .bootcamp-media{grid-template-columns:minmax(0,1fr) minmax(160px,185px)}
 }
+
+/* V7: a quiet editorial opening, with two substantial projects. */
+.front{padding-top:28px!important;padding-bottom:22px!important}
+.front-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line,#322322);padding-bottom:16px}
+.front-title h1{font-size:clamp(34px,6vw,78px);line-height:.92;letter-spacing:-.065em;margin:0;font-weight:800}.front-title h1 span{color:#c44b3b}
+.front-title p{font:12px monospace;color:#ad9e93;margin:0;white-space:nowrap}
+.front-jumps{display:flex;gap:18px;flex-wrap:wrap;padding:16px 0 0;font-size:12px;font-weight:700;letter-spacing:.02em}
+.front-jumps a{color:#dfcfc2;text-decoration:none}.front-jumps a:hover{text-decoration:underline}
+.mirwana-feature{scroll-margin-top:100px;padding-top:0;padding-bottom:48px}
+.mirwana-main{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.35fr);align-items:center;gap:30px;border-top:1px solid #59423e;border-bottom:1px solid #59423e;padding:24px 0}
+.mirwana-topline{font:11px monospace;color:#cc7768;letter-spacing:.08em}
+.mirwana-intro h2{font-size:clamp(38px,5.5vw,76px);line-height:.95;letter-spacing:-.055em;margin:18px 0 14px}
+.mirwana-intro h2 span{display:block;color:#e7c8a7;font-size:.56em;letter-spacing:-.045em;line-height:1.1}
+.mirwana-intro p{font-size:17px;color:#c4b7ae;margin:16px 0}
+.mirwana-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.subtle-link{font-size:14px;color:#e7cfc1;text-decoration:underline;text-underline-offset:4px}
+.mirwana-mainframe,.mirwana-frames button{position:relative;background:#100e10;border:1px solid #4c3d38;padding:0;cursor:pointer;overflow:hidden;width:100%;display:block}
+.mirwana-mainframe img{display:block;width:100%;height:auto;aspect-ratio:1280/537;object-fit:cover}
+.mirwana-mainframe span,.mirwana-frames button span{position:absolute;right:8px;bottom:8px;border:1px solid #c4a9a1;background:#171111b3;color:#f6e5d8;padding:7px 10px;font-size:16px}
+.mirwana-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.mirwana-frames img{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover}
+.mirwana-mainframe:hover img,.mirwana-frames button:hover img{filter:brightness(1.12)}
+.mirwana-proof{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;border-top:1px solid #3c2b27;padding-top:22px}
+.mirwana-proof .milestone{border:0;background:none;padding:0;min-width:0}
+.mirwana-proof .milestone strong{font-size:54px;line-height:1.05}
+.mirwana-proof .milestone p{font-size:13px;margin:6px 0}.mirwana-proof .metric-title{font-size:13px}
+.mirwana-proof .event-proof{margin:0;padding:0;border:0;grid-template-columns:144px minmax(0,1fr)}
+.bootcamp-heading{margin-bottom:14px}.bootcamp-cast{display:block;padding:12px 0}.bootcamp-cast p{margin:4px 0}
+.bootcamp-scene{min-height:0!important;padding:32px!important}.bootcamp-copy h2{margin-bottom:18px}.bootcamp-copy .bootcamp-story{margin:12px 0 20px}
+.bootcamp-media{margin-top:18px!important}.bootcamp-media-title .index-label{display:none}.bc-photo-caption{font-size:10px}
+.catalog .section-head,.design .section-head,.films .section-head{display:block!important;margin-bottom:22px}
+.catalog .section-head h2,.design .section-head h2,.films .section-head h2{margin-bottom:8px}
+#game-filters{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:7px;overflow:visible}
+#game-filters .filter{width:100%;padding:12px 7px;white-space:normal;text-align:center;font-size:13px;min-height:48px;line-height:1.15}
+.catalog .filters{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.catalog .search{max-width:none;width:100%}
+.catalog .genre-banner{display:none}
+.catalog .genre-section{margin:8px 0 24px}
+.catalog .genre-grid{grid-template-columns:1fr!important;display:block!important}
+.catalog .genre-grid .genre-lead{display:none}
+.catalog .genre-grid .genre-compact{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.catalog .genre-grid .genre-lead:first-child{display:block;margin-bottom:12px;max-width:100%}
+.catalog .genre-grid .genre-lead .lead-preview{display:none}
+.catalog .genre-grid .genre-lead .cover-button img{aspect-ratio:16/7!important}
+.catalog .genre-grid .single-game{max-width:600px}
+.search-results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.winter-collection-link{display:inline-block;margin:0 0 12px;color:#e9e3d7;font-size:14px;text-underline-offset:4px}
+.bio{display:block!important;padding-top:42px!important}.bio-main{max-width:740px}.bio .section-index{margin-bottom:14px}
+body[data-motion="off"] .mirwana-mainframe:hover img,body[data-motion="off"] .mirwana-frames button:hover img{filter:none}
+@media(max-width:760px){
+  .front{padding-top:22px!important;padding-bottom:14px!important}.front-title h1{font-size:clamp(28px,8.5vw,52px)}.front-title p{font-size:10px}.front-jumps{gap:10px;font-size:11px}
+  .mirwana-main{grid-template-columns:1fr;gap:16px;padding:19px 0}.mirwana-intro h2{font-size:clamp(43px,11vw,65px)}.mirwana-intro p{font-size:14px;margin:12px 0}.mirwana-actions{gap:12px}.mirwana-frames{gap:5px;margin:8px 0 16px}.mirwana-mainframe span,.mirwana-frames button span{font-size:13px;padding:4px 8px;right:4px;bottom:4px}.mirwana-proof{grid-template-columns:1fr;gap:16px;padding-top:14px}.mirwana-proof .event-proof{grid-template-columns:100px minmax(0,1fr)}.mirwana-proof .milestone strong{font-size:42px}
+  .bootcamp-scene{padding:20px!important}.bootcamp-media{gap:14px}.bootcamp-copy h2{font-size:clamp(39px,12vw,60px)}.bootcamp-poster{width:160px}.bootcamp-heading{flex-wrap:wrap;gap:6px}
+  #game-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#game-filters .filter{font-size:12px;padding:7px 4px;min-height:44px}
+  .catalog .genre-grid .genre-compact,.search-results-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .catalog .genre-grid .genre-lead .cover-button img{aspect-ratio:16/9!important}
+}
+@media(max-width:350px){.front-title{display:block}.front-title p{margin-top:8px}.mirwana-intro h2{font-size:39px}.mirwana-proof .event-proof{grid-template-columns:86px minmax(0,1fr)}}
+.category-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.category-cards .game-card,.search-results-grid .game-card{min-width:0}
+.category-cards .game-card .cover-button img,.search-results-grid .game-card .cover-button img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:760px){.category-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.mirwana-frames button{aspect-ratio:16/9}
+.mirwana-frames img{height:100%;width:100%;aspect-ratio:auto;object-fit:cover}
+.mirwana-proof .event-proof img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:760px){.mirwana-frames button{aspect-ratio:4/3}.mirwana-proof .event-proof{align-items:center}}
+
+/* The document already has a sticky-header scroll padding. */
+#mirwana,#bootcamp,.genre-section{scroll-margin-top:0}
