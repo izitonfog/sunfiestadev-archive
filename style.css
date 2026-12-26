@@ -61,3 +61,125 @@ dialog{width:min(1080px,calc(100% - 28px));border:1px solid var(--line);padding:
 @media(max-width:1100px){.intro h1{font-size:clamp(52px,7.2vw,90px)}.intro-brand{width:clamp(235px,30vw,335px)}}
 @media(max-width:820px){.brand-mark{width:42px;height:42px}.wordmark{font-size:18px;gap:6px}.intro{gap:18px;padding-bottom:16px}.intro-brand{width:clamp(210px,35vw,285px)}.intro h1{font-size:clamp(45px,7.8vw,74px);white-space:normal}.feature-photo{min-height:430px}}
 @media(max-width:560px){.masthead{padding-top:7px}.brand-mark{width:40px;height:40px}.wordmark{font-size:18px}.front{padding-top:15px}.intro{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-bottom:14px;margin-bottom:17px}.intro-brand{order:-1;width:min(230px,70%);align-self:center;padding:0 4px}.intro-brand:before,.intro-brand:after{height:12px;width:12px}.intro-copy{width:100%}.intro h1{font-size:clamp(44px,11.6vw,60px);margin:12px 0 8px;letter-spacing:-.06em}.intro-note{margin:0;max-width:none}.intro-note p{font-size:13px;margin:0}.intro-note .index-label{font-size:9px}.feature-photo{min-height:370px}.feature-select.active{padding-left:5px}.footer .brand-mark{width:39px;height:39px}}
+/* Genre rooms: the studio identity remains, while the game archive changes atmosphere. */
+body { transition:background-color .55s ease }
+.header-tools { display:flex;align-items:center;gap:8px;flex:none }
+.motion-toggle { font:600 11px var(--mono);padding:8px 10px;color:var(--muted);border:1px solid var(--line);white-space:nowrap }
+.motion-toggle[aria-pressed="true"]{color:var(--accent);border-color:var(--red-border)}
+.motion-toggle:disabled{opacity:.7}
+.masthead nav a{position:relative}
+.masthead nav a::after{content:"";position:absolute;bottom:-6px;left:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .24s}
+.masthead nav a:hover::after,.masthead nav a:focus-visible::after{transform:scaleX(1)}
+.intro{padding-bottom:12px;margin-bottom:18px}
+.intro-brand{width:clamp(245px,26vw,355px)}
+.intro h1{font-size:clamp(56px,7.9vw,110px);margin:0 0 12px}
+.intro-note p{font:600 13px/1.4 var(--mono);letter-spacing:.06em;color:#c5b7ab}
+.bio{margin-top:58px;padding-bottom:55px}
+.bio-main h2{font-size:clamp(44px,6vw,75px)}
+.bio-main p{max-width:650px}
+.catalog{padding-top:58px}
+.catalog .section-head{grid-template-columns:150px 1fr;gap:45px}
+.genre-section{
+ --genre-accent:#ed665b;--genre-fill:#a0211b;--genre-line:#71302b;--genre-bg:#120909;
+ position:relative;padding:12px 12px 18px;margin:0 0 27px;isolation:isolate;
+ border:1px solid var(--genre-line);background:var(--genre-bg);scroll-margin-top:90px
+}
+.genre-section[data-genre=horror]{--genre-accent:#ff766d;--genre-fill:#a52620;--genre-line:#6b3339;--genre-bg:#150c10}
+.genre-section[data-genre=winter]{--genre-accent:#bce9ff;--genre-fill:#174b68;--genre-line:#355d74;--genre-bg:#0a1b2b}
+.genre-section[data-genre=arcade]{--genre-accent:#dba6ff;--genre-fill:#5b2980;--genre-line:#734992;--genre-bg:#160f2a}
+.genre-section[data-genre=puzzle]{--genre-accent:#8adeff;--genre-fill:#164764;--genre-line:#305875;--genre-bg:#0b1925}
+.genre-section[data-genre=sim]{--genre-accent:#f4c08b;--genre-fill:#714521;--genre-line:#725238;--genre-bg:#20150e}
+body[data-theme=horror]{background:#10090d;--accent:#ff766d;--red-border:#6b3339;--line:#412c33}
+body[data-theme=winter]{background:#081520;--accent:#bce9ff;--red-border:#355d74;--line:#304c60}
+body[data-theme=arcade]{background:#100c20;--accent:#dba6ff;--red-border:#734992;--line:#49365f}
+body[data-theme=puzzle]{background:#0b1722;--accent:#8adeff;--red-border:#305875;--line:#28465b}
+body[data-theme=sim]{background:#1a110c;--accent:#f4c08b;--red-border:#725238;--line:#4b382a}
+body[data-theme=horror] .masthead{background:#10090d;box-shadow:inset 0 -1px 0 #58333a}
+body[data-theme=winter] .masthead{background:#081520;box-shadow:inset 0 -1px 0 #355d74}
+body[data-theme=arcade] .masthead{background:#100c20;box-shadow:inset 0 -1px 0 #734992}
+body[data-theme=puzzle] .masthead{background:#0b1722;box-shadow:inset 0 -1px 0 #305875}
+body[data-theme=sim] .masthead{background:#1a110c;box-shadow:inset 0 -1px 0 #725238}
+body[data-theme=winter] .filter.active,body[data-theme=puzzle] .filter.active{background:#15354b;border-color:var(--red-border);color:#d4f0ff}
+body[data-theme=arcade] .filter.active{background:#302047;border-color:var(--red-border);color:#f5e3ff}
+body[data-theme=sim] .filter.active{background:#3c2819;border-color:var(--red-border);color:#ffe3c3}
+.game-grid{display:block}
+.genre-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;padding:14px 0 0}
+.genre-banner{min-height:170px;display:flex;align-items:flex-end;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--genre-line);background:var(--genre-bg)}
+.genre-art{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.genre-heading{padding:24px 22px;position:relative;z-index:1}
+.genre-count{font:600 11px/1.5 var(--mono);letter-spacing:.07em;color:var(--genre-accent);text-transform:uppercase}
+.genre-title{font-size:clamp(41px,5.7vw,80px);line-height:.98;margin:8px 0 0;letter-spacing:-.06em;font-weight:700;text-shadow:0 3px 18px #0009}
+.genre-mark{font:600 15px/1 var(--mono);color:var(--genre-accent);align-self:flex-start;padding:16px;z-index:1}
+.genre-section[data-genre=horror] .genre-art{background:
+ linear-gradient(90deg,#14090ff2 0%,#160a0fbc 40%,#10080a18 82%),url(assets/mirwana-hero.webp) center 49%/cover}
+.genre-section[data-genre=horror] .genre-title{
+ color:#efe2d6;text-shadow:-2px 0 #ba383b,2px 0 #38808d,0 3px 14px #000
+}
+.genre-section[data-genre=horror] .genre-mark{letter-spacing:.12em;font-size:12px}
+.vhs-lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.11) 0 1px,transparent 1px 4px);mix-blend-mode:multiply}
+.vhs-head{position:absolute;left:0;right:0;height:23%;background:linear-gradient(0deg,transparent,#bad9df18,transparent);top:-30%;animation:vhs-pass 16s linear infinite;opacity:.8}
+@keyframes vhs-pass{from{transform:translateY(0)}to{transform:translateY(570%)}}
+.genre-section[data-genre=horror] .genre-mark{animation:vhs-record 7s ease-in-out infinite}
+@keyframes vhs-record{0%,100%{opacity:1}50%{opacity:.66}}
+.genre-section[data-genre=winter] .genre-art{background:
+ linear-gradient(90deg,#081727f5 0%,#0a1b2ccf 35%,#112b3b1d 76%),url(assets/coffee-hero.webp) center 46%/cover}
+.genre-section[data-genre=winter] .genre-title{color:#edf5f7;text-shadow:0 2px 18px #091923,0 0 24px #81cce12a}
+.genre-section[data-genre=winter] .genre-mark{font-size:40px;color:#ffe5a5;line-height:.8}
+.winter-lights{position:absolute;top:0;left:11px;right:12px;display:flex;justify-content:space-around;border-top:1px solid #7f7650a0}
+.winter-lights i{width:6px;height:10px;border-radius:50%;background:#ffd18d;box-shadow:0 0 10px #ffb74e88;transform:rotate(calc((var(--i) - 5)*3deg));animation:bulb-glow 8s ease-in-out infinite;animation-delay:calc(var(--i)*-.52s)}
+.winter-lights i:nth-child(3n){background:#ff8777;box-shadow:0 0 10px #ff6d6b66}
+.winter-lights i:nth-child(4n){background:#c2eefd;box-shadow:0 0 10px #8bdfff66}
+@keyframes bulb-glow{0%,100%{opacity:.93}50%{opacity:.55}}
+.snowfall{position:absolute;inset:0;overflow:hidden}
+.snowfall i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#effaffb0;box-shadow:0 0 4px #c7ebfd55;animation:snow-drift var(--duration) var(--delay) linear infinite}
+@keyframes snow-drift{from{transform:translate(0,0)}to{transform:translate(30px,210px)}}
+.genre-section[data-genre=arcade] .genre-art{background:
+ linear-gradient(90deg,#120b25f7 0%,#190e31ce 36%,#1d102a26 83%),url(assets/neon.webp) center 52%/cover}
+.genre-section[data-genre=arcade] .genre-title{color:#f7edff;text-shadow:2px 2px #a347cf,0 2px 20px #0009;letter-spacing:-.045em}
+.genre-section[data-genre=arcade] .genre-mark{font-size:30px;color:#b5f1ff}
+.arcade-streak{position:absolute;top:calc(8% + var(--i)*23%);height:1px;width:28%;background:#c299ff60;left:105%;transform:skewX(-45deg);animation:streak-move 10s ease-in-out infinite;animation-delay:calc(var(--i)*-2.5s)}
+@keyframes streak-move{0%,100%{transform:translateX(0) skewX(-45deg);opacity:0}45%{opacity:.48}80%{transform:translateX(-340%) skewX(-45deg);opacity:0}}
+.genre-section[data-genre=puzzle] .genre-art{background:
+ linear-gradient(90deg,#081925f5 0%,#0c1e2bd5 42%,#0a1b2c35 90%),url(assets/blackout-1.webp) center 52%/cover}
+.genre-section[data-genre=puzzle] .genre-title{color:#e4f6ff}
+.genre-section[data-genre=puzzle] .genre-mark{font-size:36px;color:#93e0ff}
+.genre-section[data-genre=sim] .genre-art{background:
+ linear-gradient(90deg,#21150cf5 0%,#281d12d0 42%,#3c291b21 90%),url(assets/garage.webp) center 53%/cover}
+.genre-section[data-genre=sim] .genre-title{color:#f8e8d4}
+.genre-section[data-genre=sim] .genre-mark{font-size:27px}
+.genre-grid .cover-button{border:1px solid color-mix(in srgb,var(--genre-line) 76%,transparent);background:#0b0807;transition:border-color .25s,transform .25s}
+.genre-grid .cover-button:after{background:var(--genre-fill);color:#fff4eb}
+.genre-grid .cover-button:hover,.genre-grid .cover-button:focus-visible{border-color:var(--genre-accent);transform:translateY(-2px)}
+.genre-grid .game-info{border-color:var(--genre-line)}
+.genre-grid .game-info h4{font-size:16px;line-height:1.17;margin:0 0 4px;letter-spacing:-.025em}
+.genre-grid .game-info small{color:#b6aaa4}
+.genre-grid .game-info>a,.genre-grid .game-info>button{color:var(--genre-accent)}
+.genre-section.is-current .genre-title{animation:genre-arrive .65s ease-out both}
+@keyframes genre-arrive{from{transform:translateY(8px);opacity:.78}to{transform:none;opacity:1}}
+.design-grid .cover-button{transition:transform .22s ease,box-shadow .22s ease}
+.design-grid .cover-button:hover{transform:translateY(-3px);box-shadow:0 6px 15px #0008}
+body[data-motion=off],body[data-motion=off] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body[data-motion=off] .snowfall,body[data-motion=off] .vhs-head,body[data-motion=off] .arcade-streak{display:none}
+@media(prefers-reduced-motion:reduce){body,.genre-section,.genre-section *{animation:none!important;transition:none!important}.snowfall,.vhs-head,.arcade-streak{display:none}}
+@media(max-width:1100px){.catalog .section-head{grid-template-columns:110px 1fr;gap:24px}.genre-grid .game-info h4{font-size:14px}}
+@media(max-width:820px){.catalog .section-head{grid-template-columns:1fr;gap:10px}.genre-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.genre-banner{min-height:145px}.genre-heading{padding:20px 16px}.genre-section{padding:9px 9px 15px;margin-bottom:18px}.intro-brand{width:clamp(210px,32vw,280px)}}
+@media(max-width:560px){.header-tools{gap:5px}.motion-toggle{font-size:10px;padding:7px 7px}.lang{font-size:11px;padding:7px 8px}.wordmark{font-size:17px;gap:4px}.brand-mark{width:37px;height:37px}.intro{padding-bottom:12px;gap:8px}.intro h1{font-size:clamp(45px,11vw,60px);margin:4px 0 7px}.intro-note p{font-size:11px}.intro-brand{width:min(205px,68%)}.bio{margin-top:38px;padding-bottom:36px}.genre-section{padding:7px 7px 13px;scroll-margin-top:105px}.genre-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 7px;padding-top:10px}.genre-grid .game-info h4{font-size:12px}.genre-grid .game-info small{font-size:8px}.genre-grid .game-info>a,.genre-grid .game-info>button{font-size:9px}.genre-banner{min-height:126px}.genre-heading{padding:17px 11px}.genre-title{font-size:clamp(30px,9vw,43px);letter-spacing:-.045em}.genre-count{font-size:9px}.genre-mark{padding:11px;font-size:11px}.genre-section[data-genre=winter] .genre-mark,.genre-section[data-genre=arcade] .genre-mark,.genre-section[data-genre=puzzle] .genre-mark{font-size:25px}.catalog{padding-top:40px}}
+/* A restrained tape texture extends across the horror room without covering controls. */
+.genre-section[data-genre=horror]::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 1px,transparent 1px 4px);
+ opacity:.12;animation:tape-breathe 12s ease-in-out infinite
+}
+@keyframes tape-breathe{0%,100%{opacity:.10}50%{opacity:.17}}
+.genre-section[data-genre=horror] .genre-title{animation:vhs-chroma 12s ease-in-out infinite}
+.genre-section[data-genre=horror].is-current .genre-title{animation:genre-arrive .65s ease-out both,vhs-chroma 12s ease-in-out infinite}
+@keyframes vhs-chroma{0%,100%{text-shadow:-2px 0 #b23a3f,2px 0 #397686,0 3px 14px #000}50%{text-shadow:-3px 0 #a5303b,3px 0 #3c7483,0 3px 14px #000}}
+.genre-section[data-genre=horror] .game-info h4{text-shadow:-.45px 0 #9f4044, .45px 0 #397989}
+.genre-section[data-genre=winter]{background-color:var(--genre-bg);background-image:radial-gradient(circle at 16px 15px,#bce9ff14 0 1px,transparent 1.6px),radial-gradient(circle at 43px 49px,#eaf9ff0d 0 1px,transparent 1.7px);background-size:73px 77px}
+.genre-section[data-genre=arcade]{background-image:repeating-linear-gradient(135deg,transparent 0 28px,#d7a6ff08 28px 29px,transparent 29px 57px)}
+.genre-grid .game-info h4{margin:0}
+.genre-grid .game-info{min-height:36px;padding-bottom:10px;align-items:center}
+.genre-grid .game-info>a,.genre-grid .game-info>button{padding:8px 0}
+body[data-motion=off] .genre-section[data-genre=horror]::after{animation:none!important;opacity:.09}
+@media(prefers-reduced-motion:reduce){.genre-section[data-genre=horror]::after{animation:none!important;opacity:.09}}
+@media(max-width:560px){.genre-grid .game-info{min-height:35px;padding-bottom:6px;gap:4px}.genre-grid .game-info>a,.genre-grid .game-info>button{padding:8px 0}}

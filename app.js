@@ -3,6 +3,16 @@
 const data=window.ARCHIVE;
 const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 let lang='en',activeSlide=0,gameFilter='all',designFilter='all',currentDetail=null,currentPhoto=0,lastFocus=null;
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
+let motionWanted=true,themeFrame=0;
+try { motionWanted=localStorage.getItem('sunfiesta-archive-motion')!=='off' } catch {}
+const genres=[
+ {id:'horror',en:'Horror',ru:'Хорроры',mark:'REC • SP',index:'01'},
+ {id:'winter',en:'Winter games',ru:'Новогодние игры',mark:'✦',index:'02'},
+ {id:'arcade',en:'Arcade',ru:'Аркады',mark:'◆',index:'03'},
+ {id:'puzzle',en:'Puzzles',ru:'Головоломки',mark:'+',index:'04'},
+ {id:'sim',en:'Simulation',ru:'Симуляторы',mark:'▤',index:'05'}
+];
 try { lang=localStorage.getItem('sunfiesta-archive-lang')==='ru'?'ru':'en' } catch {}
 const words={
 en:{show:'View',play:'Play ↗',download:'Get game ↗',game:'Explore the game',winter:'Explore collection',watch:'Watch trailer',gallery:'View image',titles:'projects',results:'projects shown',prototype:'Prototype / unreleased',released:'Released',concept:'Concept / demonstration',search:'Find a game',empty:'No matching projects. Try another search.',close:'Close details',next:'Next feature',prev:'Previous feature',lang:'Switch to Russian',horror:'Horror',winterCat:'Winter',puzzle:'Puzzle',sim:'Simulation',arcade:'Arcade',graphic:'Graphics',website:'Web design',interactive:'Interactive'},
@@ -11,9 +21,9 @@ ru:{show:'Смотреть',play:'Играть ↗',download:'Скачать ↗
 let t=k=>words[lang][k]||k;
 const category=v=>t(v==='winter'?'winterCat':v);
 const hero=[
- {id:'mirwana',title:'MIRWANA: <br>Grandma’s House',en:['01 / UNITY · FIRST PERSON HORROR','A dark house. A live stream. Something beyond the chat.'],ru:['01 / UNITY · ПСИХОЛОГИЧЕСКИЙ ХОРРОР','Тёмный дом. Прямой эфир. И нечто за пределами чата.'],url:'https://sunfiesta.itch.io/mirwana',action:'game',alt:'MIRWANA: Grandma’s House gameplay screenshot'},
- {id:'coffee',title:'Christmas <br>Coffee',en:['02 / GODOT · IMMERSIVE SIMULATION','Snow outside. A warm café inside. Make every cup count.'],ru:['02 / GODOT · СИМУЛЯТОР','Снег на улице. Тепло в кофейне. Приготовь идеальный кофе.'],url:'https://sunfiesta.itch.io/christmas-coffee',action:'game',alt:'Christmas Coffee gameplay screenshot'},
- {id:'winter-reel',title:'The Night <br>Before Midnight',en:['03 / SIX WINTER GAMES · COLLECTION','One festive evening, six different small game worlds.'],ru:['03 / ШЕСТЬ ЗИМНИХ ИГР · ПОДБОРКА','Один праздничный вечер, шесть разных игровых миров.'],url:'https://izitonfog.github.io/sunfiesta-winter-arcade/',action:'winter',alt:'Winter Arcade collection trailer cover'}
+ {id:'mirwana',title:'MIRWANA: <br>Grandma’s House',en:['01 / UNITY','First-person horror'],ru:['01 / UNITY','Хоррор от первого лица'],url:'https://sunfiesta.itch.io/mirwana',action:'game',alt:'MIRWANA: Grandma’s House gameplay screenshot'},
+ {id:'coffee',title:'Christmas <br>Coffee',en:['02 / GODOT','Winter café simulator'],ru:['02 / GODOT','Зимний симулятор кофейни'],url:'https://sunfiesta.itch.io/christmas-coffee',action:'game',alt:'Christmas Coffee gameplay screenshot'},
+ {id:'winter-reel',title:'The Night <br>Before Midnight',en:['03 / WEB','Six free winter games'],ru:['03 / WEB','Шесть бесплатных зимних игр'],url:'https://izitonfog.github.io/sunfiesta-winter-arcade/',action:'winter',alt:'Winter Arcade collection trailer cover'}
 ];
 function make(tag,cls,txt){let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function elLink(href,txt,cls){let a=make('a',cls,txt);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
@@ -33,21 +43,70 @@ function cover(item,flag){
  if(flag)b.append(make('span','flag',flag));
  b.addEventListener('click',()=>openDetail(item,b));return b;
 }
+function countGames(n){
+ if(lang==='en')return n+' '+(n===1?'game':'games');
+ const m=n%100,last=n%10;
+ return n+' '+(m>=11&&m<=14?'игр':last===1?'игра':last>=2&&last<=4?'игры':'игр');
+}
+function gameCard(g){
+ const card=make('article','game-card');card.dataset.id=g.id;card.append(cover(g,g.status==='prototype'?t(g.status):null));
+ const info=make('div','game-info'),block=make('div');
+ block.append(make('h4',null,g.title));info.append(block);
+ if(g.play||g.itch)info.append(elLink(g.play||g.itch,g.play?t('play'):t('download')));
+ else{const b=make('button',null,t('show')+' ↗');b.type='button';b.addEventListener('click',()=>openDetail(g,b));info.append(b)}
+ card.append(info);return card;
+}
+function genrePanel(genre,list){
+ const panel=make('section','genre-section');panel.dataset.genre=genre.id;panel.id='genre-'+genre.id;
+ panel.setAttribute('aria-labelledby','genre-title-'+genre.id);
+ const banner=make('div','genre-banner'),art=make('div','genre-art');art.setAttribute('aria-hidden','true');
+ if(genre.id==='winter'){
+  const lights=make('div','winter-lights');
+  for(let i=0;i<12;i++){const light=make('i');light.style.setProperty('--i',i);lights.append(light)}
+  art.append(lights);
+  const snow=make('div','snowfall');
+  for(let i=0;i<18;i++){const flake=make('i');flake.style.setProperty('--x',((i*19+11)%101)+'%');flake.style.setProperty('--delay',(-(i*1.63)%13)+'s');flake.style.setProperty('--duration',(11+i%7*1.45)+'s');flake.style.setProperty('--size',(2+i%3)+'px');snow.append(flake)}
+  art.append(snow)
+ }else if(genre.id==='horror'){
+  art.append(make('div','vhs-lines'),make('div','vhs-head'));
+ }else if(genre.id==='arcade'){
+  for(let i=0;i<4;i++){const streak=make('i','arcade-streak');streak.style.setProperty('--i',i);art.append(streak)}
+ }
+ const text=make('div','genre-heading'),count=make('span','genre-count',genre.index+' / '+countGames(list.length)),title=make('h3','genre-title',genre[lang]);
+ title.id='genre-title-'+genre.id;text.append(count,title);
+ const mark=make('span','genre-mark',genre.mark);mark.setAttribute('aria-hidden','true');
+ banner.append(art,text,mark);panel.append(banner);
+ const grid=make('div','genre-grid');list.forEach(g=>grid.append(gameCard(g)));panel.append(grid);return panel;
+}
 function renderGames(){
  const target=q('#game-grid'),s=q('#game-search').value.trim().toLowerCase();
- let list=data.games.filter(g=>(gameFilter==='all'||g.cat===gameFilter)&&(!s||[g.title,g.en,g.ru,g.cat,category(g.cat),t(g.status)].join(' ').toLowerCase().includes(s)));
+ let list=data.games.filter(g=>(gameFilter==='all'||g.cat===gameFilter)&&(!s||[g.title,g.en,g.ru,g.cat,category(g.cat),t(g.status),genres.find(x=>x.id===g.cat)?.[lang]].join(' ').toLowerCase().includes(s)));
  target.replaceChildren();
- list.forEach(g=>{
-  const card=make('article','game-card');card.dataset.id=g.id;card.append(cover(g,g.status==='prototype'?t(g.status):null));
-  const info=make('div','game-info'),block=make('div');
-  block.append(make('h3',null,g.title),make('small',null,category(g.cat)+(g.status==='prototype'?' · '+t(g.status):'')));info.append(block);
-  if(g.play||g.itch)info.append(elLink(g.play||g.itch,g.play?t('play'):t('download')));
-  else{const b=make('button',null,t('show')+' ↗');b.type='button';b.addEventListener('click',()=>openDetail(g,b));info.append(b)}
-  card.append(info);target.append(card);
- });
+ genres.forEach(genre=>{const matches=list.filter(g=>g.cat===genre.id);if(matches.length)target.append(genrePanel(genre,matches))});
  if(!list.length)target.append(make('p','empty',t('empty')));
  q('#game-results').textContent=list.length+' / '+data.games.length+' '+t('results');
+ scheduleTheme();
 }
+function updateTheme(){
+ themeFrame=0;
+ const marker=Math.min(innerHeight*.38,320);
+ const panels=qa('.genre-section');
+ const active=panels.find(el=>{const rect=el.getBoundingClientRect();return rect.top<=marker&&rect.bottom>=marker});
+ document.body.dataset.theme=active?.dataset.genre||'studio';
+ panels.forEach(el=>el.classList.toggle('is-current',el===active));
+}
+function scheduleTheme(){if(!themeFrame)themeFrame=requestAnimationFrame(updateTheme)}
+window.addEventListener('scroll',scheduleTheme,{passive:true});window.addEventListener('resize',scheduleTheme,{passive:true});
+function updateMotion(){
+ const effective=motionWanted&&!motionPref.matches,b=q('#motion-toggle');
+ document.body.dataset.motion=effective?'on':'off';
+ b.textContent=effective?'FX ON':'FX OFF';b.setAttribute('aria-pressed',String(effective));
+ b.disabled=motionPref.matches;
+ b.title=b.disabled?(lang==='ru'?'Системное ограничение движения включено':'System reduced motion is enabled'):(lang==='ru'?(effective?'Выключить эффекты':'Включить эффекты'):(effective?'Turn visual effects off':'Turn visual effects on'));
+ b.setAttribute('aria-label',b.title)
+}
+q('#motion-toggle').addEventListener('click',()=>{motionWanted=!motionWanted;try{localStorage.setItem('sunfiesta-archive-motion',motionWanted?'on':'off')}catch{}updateMotion()});
+motionPref.addEventListener('change',updateMotion);
 function renderDesign(){
  const target=q('#design-grid'),list=data.design.filter(d=>designFilter==='all'||d.cat===designFilter);
  target.replaceChildren();
@@ -100,7 +159,7 @@ function setLanguage(){
  q('#language').textContent=(lang==='en'?'RU':'EN')+' ↗';q('#language').setAttribute('aria-label',t('lang'));q('#language').title=t('lang');
  q('#game-search').placeholder=t('search');q('#game-search').setAttribute('aria-label',t('search'));
  q('#hero-next').setAttribute('aria-label',t('next'));q('#hero-prev').setAttribute('aria-label',t('prev'));q('#detail-close').setAttribute('aria-label',t('close'));
- showSlide(activeSlide);renderGames();renderDesign();renderVideos();detailCopy();
+ showSlide(activeSlide);renderGames();renderDesign();renderVideos();detailCopy();updateMotion();
 }
 q('#language').addEventListener('click',()=>{lang=lang==='en'?'ru':'en';try{localStorage.setItem('sunfiesta-archive-lang',lang)}catch{}setLanguage()});
 q('#browser-count').textContent=data.games.filter(g=>g.play).length;
