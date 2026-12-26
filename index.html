@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10100e">
+<meta name="theme-color" content="#080707">
 <meta name="description" content="SunFiestaDev — a personal archive of games, visual design experiments and interactive web projects.">
 <title>SunFiestaDev — Personal Archive</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="brand-mark.png">
 <link rel="preload" href="assets/mirwana-hero.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script><script defer src="app.js"></script>
@@ -14,16 +14,17 @@
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ru="К содержанию">Skip to content</a>
 <header class="masthead">
- <a class="wordmark" href="#top" aria-label="SunFiestaDev home"><span class="sun" aria-hidden="true">✳</span><strong>SUNFIESTA<span class="word-dev">DEV</span></strong></a>
+ <a class="wordmark" href="#top" aria-label="SunFiestaDev home"><img class="brand-mark" src="brand-mark.png" alt=""><strong>SunFiestaDev</strong></a>
  <nav aria-label="Main navigation"><a href="#games" data-en="Games" data-ru="Игры">Games</a><a href="#design" data-en="Design" data-ru="Дизайн">Design</a><a href="#films" data-en="Videos" data-ru="Видео">Videos</a><a href="#about" data-en="About" data-ru="Обо мне">About</a></nav>
  <button id="language" class="lang" type="button" aria-label="Switch language" title="Switch language">RU <span>↗</span></button>
 </header>
 <main id="main">
  <section class="front shell" id="top">
   <div class="intro">
-   <div><div class="eyebrow"><span class="status-dot"></span><span data-en="INDEPENDENT CREATOR / PROJECT ARCHIVE" data-ru="НЕЗАВИСИМЫЙ АВТОР / АРХИВ ПРОЕКТОВ">INDEPENDENT CREATOR / PROJECT ARCHIVE</span></div>
-   <h1 data-en="Making worlds." data-ru="Создаю миры.">Making worlds.</h1></div>
-   <div class="intro-note"><span class="index-label">2026 — <span data-en="ongoing" data-ru="сейчас">ongoing</span></span><p data-en="Games. Design. Interaction. An evolving collection of things I’ve made under SunFiestaDev." data-ru="Игры. Дизайн. Интерактив. Коллекция проектов, созданных под именем SunFiestaDev.">Games. Design. Interaction. An evolving collection of things I’ve made under SunFiestaDev.</p></div>
+   <div class="intro-copy"><div class="eyebrow"><span class="status-dot"></span><span data-en="INDEPENDENT CREATOR / PROJECT ARCHIVE" data-ru="НЕЗАВИСИМЫЙ АВТОР / АРХИВ ПРОЕКТОВ">INDEPENDENT CREATOR / PROJECT ARCHIVE</span></div>
+   <h1 data-en="Making worlds." data-ru="Создаю миры.">Making worlds.</h1>
+   <div class="intro-note"><p data-en="Games. Design. Interaction. An evolving collection of things I’ve made under SunFiestaDev." data-ru="Игры. Дизайн. Интерактив. Коллекция проектов, созданных под именем SunFiestaDev.">Games. Design. Interaction. An evolving collection of things I’ve made under SunFiestaDev.</p><span class="index-label">2026 — <span data-en="ongoing" data-ru="сейчас">ongoing</span></span></div></div>
+   <div class="intro-brand"><img src="brand-lockup.webp" alt="SunFiestaDev — Game Development"><span class="brand-frame" aria-hidden="true"></span></div>
   </div>
   <div class="feature">
     <div class="feature-photo" id="feature-photo">
@@ -46,7 +47,7 @@
       <div class="feature-bottom"><a href="#games" data-en="Discover the archive ↓" data-ru="Смотреть архив ↓">Discover the archive ↓</a><div class="feature-arrows"><button type="button" id="hero-prev" aria-label="Previous feature">←</button><button type="button" id="hero-next" aria-label="Next feature">→</button></div></div>
     </aside>
   </div>
-  <div class="archive-strip"><div><strong id="browser-count">26</strong><span data-en="browser games" data-ru="браузерных игр">browser games</span></div><div><strong id="case-count">14</strong><span data-en="design concepts" data-ru="дизайн-концептов">design concepts</span></div><div><strong id="film-count">10</strong><span data-en="selected trailers" data-ru="видеороликов">selected trailers</span></div><a href="#about"><span data-en="Personal archive" data-ru="Личный архив">Personal archive</span> ↘</a></div>
+  <div class="archive-strip"><div><strong id="browser-count">26</strong><span data-en="browser games" data-ru="браузерных игр">browser games</span></div><div><strong id="case-count">15</strong><span data-en="design concepts" data-ru="дизайн-концептов">design concepts</span></div><div><strong id="film-count">10</strong><span data-en="selected trailers" data-ru="видеороликов">selected trailers</span></div><a href="#about"><span data-en="Personal archive" data-ru="Личный архив">Personal archive</span> ↘</a></div>
  </section>
  <section id="about" class="bio shell">
   <div class="section-index"><span>00</span><span data-en="THE CREATOR" data-ru="ОБ АВТОРЕ">THE CREATOR</span></div>
@@ -74,7 +75,7 @@
    <div class="section-head"><div class="section-index"><span>03</span><span data-en="MOVING IMAGES" data-ru="В ДВИЖЕНИИ">MOVING IMAGES</span></div><h2 data-en="Trailers & video" data-ru="Трейлеры и видео">Trailers & video</h2><a class="channel-out" href="https://www.youtube.com/@sunfiesta" target="_blank" rel="noopener noreferrer" data-en="Visit the channel ↗" data-ru="Открыть канал ↗">Visit the channel ↗</a></div>
    <div class="film-list" id="film-list"></div>
  </section>
- <footer class="footer shell"><div><a href="#top" class="wordmark"><span class="sun" aria-hidden="true">✳</span><strong>SUNFIESTA<span class="word-dev">DEV</span></strong></a><p data-en="Independent creative archive • 2026" data-ru="Личный творческий архив • 2026">Independent creative archive • 2026</p></div><div class="footer-right"><a href="https://www.youtube.com/@sunfiesta" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://sunfiesta.itch.io/" target="_blank" rel="noopener noreferrer">itch.io ↗</a><button id="back-top" type="button" data-en="Back to top ↑" data-ru="Наверх ↑">Back to top ↑</button></div><p class="credits" data-en="Project images: original project artwork and captured interfaces. Licensed assets remain credited in their respective releases; illustrative photography in interaction concepts: Pexels." data-ru="Изображения: обложки проектов и скриншоты интерфейсов. Лицензированные материалы указаны в релизах; иллюстративные фотографии в интерактивных концептах: Pexels.">Project images: original project artwork and captured interfaces. Licensed assets remain credited in their respective releases; illustrative photography in interaction concepts: Pexels.</p><a class="source-link" href="credits.html" data-en="Image source notes ↗" data-ru="Источники изображений ↗">Image source notes ↗</a></footer>
+ <footer class="footer shell"><div><a href="#top" class="wordmark"><img class="brand-mark" src="brand-mark.png" alt=""><strong>SunFiestaDev</strong></a><p data-en="Independent creative archive • 2026" data-ru="Личный творческий архив • 2026">Independent creative archive • 2026</p></div><div class="footer-right"><a href="https://www.youtube.com/@sunfiesta" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://sunfiesta.itch.io/" target="_blank" rel="noopener noreferrer">itch.io ↗</a><button id="back-top" type="button" data-en="Back to top ↑" data-ru="Наверх ↑">Back to top ↑</button></div><p class="credits" data-en="Project images: original project artwork and captured interfaces. Licensed assets remain credited in their respective releases; illustrative photography in interaction concepts: Pexels." data-ru="Изображения: обложки проектов и скриншоты интерфейсов. Лицензированные материалы указаны в релизах; иллюстративные фотографии в интерактивных концептах: Pexels.">Project images: original project artwork and captured interfaces. Licensed assets remain credited in their respective releases; illustrative photography in interaction concepts: Pexels.</p><a class="source-link" href="credits.html" data-en="Image source notes ↗" data-ru="Источники изображений ↗">Image source notes ↗</a></footer>
 </main>
 <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-inner"><button id="detail-close" type="button" class="close" aria-label="Close details">×</button><div class="detail-media"><img id="detail-image" alt=""><div id="detail-pager" hidden><button id="detail-prev" aria-label="Previous image" type="button">←</button><span id="detail-image-count"></span><button id="detail-next" aria-label="Next image" type="button">→</button></div></div><div class="detail-copy"><span id="detail-kind" class="eyebrow"></span><h2 id="detail-title"></h2><p id="detail-desc"></p><div class="detail-links" id="detail-links"></div></div></div></dialog>
 <noscript><p>Browse the collection on <a href="https://sunfiesta.itch.io/">itch.io</a> and trailers on <a href="https://www.youtube.com/@sunfiesta">YouTube</a>.</p></noscript>
