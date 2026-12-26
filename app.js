@@ -4,8 +4,9 @@ const data=window.ARCHIVE;
 const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
 let lang='en',activeSlide=0,gameFilter='all',designFilter='all',currentDetail=null,currentPhoto=0,lastFocus=null;
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
-let motionWanted=true,themeFrame=0;
+let motionWanted=true,themeFrame=0,themeTimer=0,transitionTimer=0,themeCandidate='studio',committedTheme='studio';
 try { motionWanted=localStorage.getItem('sunfiesta-archive-motion')!=='off' } catch {}
+const leadIds={horror:'mirwana',winter:'coffee',arcade:'neon',puzzle:'echo',sim:'garage'};
 const genres=[
  {id:'horror',en:'Horror',ru:'Хорроры',mark:'REC • SP',index:'01'},
  {id:'winter',en:'Winter games',ru:'Новогодние игры',mark:'✦',index:'02'},
@@ -76,7 +77,24 @@ function genrePanel(genre,list){
  title.id='genre-title-'+genre.id;text.append(count,title);
  const mark=make('span','genre-mark',genre.mark);mark.setAttribute('aria-hidden','true');
  banner.append(art,text,mark);panel.append(banner);
- const grid=make('div','genre-grid');list.forEach(g=>grid.append(gameCard(g)));panel.append(grid);return panel;
+ const grid=make('div','genre-grid');
+ if(list.length===1){grid.classList.add('single-game');grid.append(gameCard(list[0]))}
+ else{
+  const lead=list.find(g=>g.id===leadIds[genre.id])||list[0];
+  const leadCard=gameCard(lead);leadCard.classList.add('genre-lead');
+  if(lead.id==='coffee'&&lead.screens?.length){const coverImage=leadCard.querySelector('.cover-button img');coverImage.src=lead.screens[0];coverImage.alt=lead.title+' gameplay'}
+  const leadCorner=make('span','lead-corner');leadCorner.setAttribute('aria-hidden','true');leadCard.querySelector('.cover-button').append(leadCorner);
+  if(lead.screens?.length){
+   const preview=make('button','lead-preview');preview.type='button';preview.setAttribute('aria-label',t('show')+' '+lead.title+' — '+(lang==='ru'?'кадр игры':'gameplay'));
+   const previewIndex=lead.id==='coffee'&&lead.screens.length>1?1:0;
+   const image=make('img');image.src=lead.screens[previewIndex];image.alt=lead.title+' gameplay';image.loading='lazy';image.decoding='async';
+   const corner=make('span','preview-corner','↗');corner.setAttribute('aria-hidden','true');
+   preview.append(image,corner);preview.addEventListener('click',()=>openDetail(lead,preview,previewIndex+1));leadCard.append(preview)
+  }
+  const compact=make('div','genre-compact');list.filter(g=>g!==lead).forEach(g=>compact.append(gameCard(g)));
+  grid.append(leadCard,compact);
+ }
+ panel.append(grid);return panel;
 }
 function renderGames(){
  const target=q('#game-grid'),s=q('#game-search').value.trim().toLowerCase();
@@ -87,19 +105,54 @@ function renderGames(){
  q('#game-results').textContent=list.length+' / '+data.games.length+' '+t('results');
  scheduleTheme();
 }
-function updateTheme(){
- themeFrame=0;
- const marker=Math.min(innerHeight*.38,320);
- const panels=qa('.genre-section');
+function findTheme(){
+ const marker=Math.min(innerHeight*.40,340),panels=qa('.genre-section');
  const active=panels.find(el=>{const rect=el.getBoundingClientRect();return rect.top<=marker&&rect.bottom>=marker});
- document.body.dataset.theme=active?.dataset.genre||'studio';
- panels.forEach(el=>el.classList.toggle('is-current',el===active));
+ if(active)return active.dataset.genre;
+ // Keep the current room in its small inter-section gap instead of flickering to studio.
+ const current=panels.find(el=>el.dataset.genre===committedTheme);
+ if(current){
+  const rect=current.getBoundingClientRect();
+  if(rect.top<=marker+40&&rect.bottom>=marker-40)return committedTheme;
+ }
+ return 'studio';
+}
+function applyCurrentClass(){qa('.genre-section').forEach(el=>el.classList.toggle('is-current',el.dataset.genre===committedTheme))}
+function commitTheme(next){
+ if(next===committedTheme){applyCurrentClass();return}
+ committedTheme=next;document.body.dataset.theme=next;applyCurrentClass();
+ clearTimeout(transitionTimer);delete document.body.dataset.transition;
+ if(document.body.dataset.motion==='on'){
+  // This is only a visual cut. No pause, interception or throttling of input.
+  document.body.dataset.transition=next;
+  transitionTimer=setTimeout(()=>delete document.body.dataset.transition,1200)
+ }
+}
+function updateTheme(){
+ themeFrame=0;const next=findTheme();
+ if(next!==themeCandidate){
+  themeCandidate=next;clearTimeout(themeTimer);themeTimer=0;
+ }
+ if(next===committedTheme){clearTimeout(themeTimer);themeTimer=0;applyCurrentClass();return}
+ if(!themeTimer){
+  themeTimer=setTimeout(()=>{
+   themeTimer=0;
+   const now=findTheme();
+   if(now===themeCandidate)commitTheme(now);else scheduleTheme()
+  },next==='studio'?520:680);
+ }
 }
 function scheduleTheme(){if(!themeFrame)themeFrame=requestAnimationFrame(updateTheme)}
 window.addEventListener('scroll',scheduleTheme,{passive:true});window.addEventListener('resize',scheduleTheme,{passive:true});
+const globalSnow=q('#global-snow');
+for(let i=0;i<26;i++){
+ const flake=make('i');flake.style.setProperty('--x',((i*37+9)%101)+'%');flake.style.setProperty('--delay',(-(i*2.19)%22)+'s');flake.style.setProperty('--duration',(15+i%9*1.8)+'s');flake.style.setProperty('--size',(2+i%4)+'px');
+ globalSnow.append(flake)
+}
 function updateMotion(){
  const effective=motionWanted&&!motionPref.matches,b=q('#motion-toggle');
  document.body.dataset.motion=effective?'on':'off';
+ if(!effective){clearTimeout(transitionTimer);delete document.body.dataset.transition}
  b.textContent=effective?'FX ON':'FX OFF';b.setAttribute('aria-pressed',String(effective));
  b.disabled=motionPref.matches;
  b.title=b.disabled?(lang==='ru'?'Системное ограничение движения включено':'System reduced motion is enabled'):(lang==='ru'?(effective?'Выключить эффекты':'Включить эффекты'):(effective?'Turn visual effects off':'Turn visual effects on'));
@@ -134,8 +187,8 @@ function detailCopy(){
  if(d.itch)links.append(elLink(d.itch,t('download'),'button'));
  if(d.video)links.append(elLink(d.video,t('watch')+' ↗','button'));
 }
-function openDetail(item,opener){
- currentDetail=item;currentPhoto=0;lastFocus=opener||document.activeElement;detailMedia();detailCopy();q('#detail').showModal();document.body.style.overflow='hidden';q('#detail-close').focus();
+function openDetail(item,opener,photo=0){
+ currentDetail=item;currentPhoto=photo;lastFocus=opener||document.activeElement;detailMedia();detailCopy();q('#detail').showModal();document.body.style.overflow='hidden';q('#detail-close').focus();
 }
 q('#detail').addEventListener('close',()=>{document.body.style.overflow='';if(lastFocus?.isConnected)lastFocus.focus();currentDetail=null});
 q('#detail').addEventListener('click',e=>{if(e.target===q('#detail'))q('#detail').close()});
